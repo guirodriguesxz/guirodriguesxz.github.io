@@ -160,6 +160,11 @@ h2{font-size:clamp(28px,4.4vw,44px);max-width:20ch;margin-bottom:14px}
 .mock div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;font-size:14px;align-items:center}
 .mock div span{color:var(--muted)}.mock div b{color:var(--accent);font-weight:600;text-align:right}
 .proj.hide{display:none}
+.psr{display:grid;gap:12px;margin:16px 0 4px}
+.psr dt{font:600 11px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.psr dd{color:var(--muted);font-size:14.5px;line-height:1.55}
+.featured .psr dd{font-size:15px}
+.more{font-size:20px;margin:40px 0 16px}
 .proj h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .proj .cat{font:500 11px "JetBrains Mono";color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:block}
 
@@ -347,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="projetos"><div class="wrap">
   <div class="eyebrow reveal">Portfólio</div>
   <h2 class="reveal">Projetos em destaque</h2>
-  <p class="sub reveal">Alguns trabalhos que mostram como eu transformo ideias em produtos.</p>
+  <p class="sub reveal">Cada projeto começa em um problema real. Veja o que existia, o que construí e o que mudou.</p>
   <div class="filters reveal" role="tablist">
     <button class="chip on" data-f="all">Todos</button>
     <button class="chip" data-f="java">Java</button>
@@ -359,14 +364,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="featured proj reveal" data-t="node ia">
     <div class="info">
       <span class="badge">Projeto real · hoje arquivado</span>
-      <h3>Bot de WhatsApp para Clínica</h3>
-      <p>Sistema completo para clínica de fisioterapia, do levantamento de requisitos à operação:</p>
-      <ul>
-        <li>Fichas de avaliação, laudos e relatórios gerados em PDF e DOCX</li>
-        <li>Bot de WhatsApp com IA para triagem e agendamentos</li>
-        <li>Login seguro, monitoramento de erros e deploy contínuo</li>
-        <li>Mais de 1.400 testes automatizados</li>
-      </ul>
+      <h3>Sistema e bot de WhatsApp para clínica de fisioterapia</h3>
+      <dl class="psr"><div><dt>Problema</dt><dd>Fichas de avaliação, laudos e agendamentos dependiam de trabalho manual e de atendimento direto pelo WhatsApp.</dd></div><div><dt>Solução</dt><dd>Sistema completo de gestão, com relatórios gerados em PDF e DOCX e um bot de WhatsApp com IA para triagem e agendamento. Login seguro, monitoramento de erros e deploy contínuo.</dd></div><div><dt>Resultado</dt><dd>Operou em produção na clínica, com mais de 1.400 testes automatizados garantindo estabilidade. Hoje o código está aberto como portfólio.</dd></div></dl>
       <div class="tags"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Redis</span><span>OpenAI</span><span>Evolution API</span><span>Sentry</span><span>Railway</span></div>
       <a class="link" href="https://github.com/guirodriguesxz" target="_blank" rel="noopener">Ver código ↗</a>
     </div>
@@ -379,14 +378,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 
   <div class="grid" id="projGrid">
-    <article class="card proj reveal" data-t="web"><span class="cat">Produto próprio</span><h3>Guilhermitico Tweaks</h3><p>Otimizador e debloat para Windows, com ponto de restauração automático, catálogo de ajustes por categoria e instalação de apps. Vendido com licença e ativação online.</p><div class="tags"><span>C#</span><span>.NET 8</span><span>WPF</span><span>PowerShell</span></div></article>
-    <article class="card proj reveal" data-t="java"><span class="cat">Arquitetura</span><h3>E-commerce em Microsserviços</h3><p>Arquitetura distribuída com orquestração Saga via Kafka, outbox transacional, idempotência e compensação automática de falhas.</p><div class="tags"><span>Java</span><span>Kafka</span><span>Microsserviços</span></div></article>
-    <article class="card proj reveal" data-t="java web"><span class="cat">SaaS</span><h3>PhysioManage</h3><p>SaaS multi-tenant de gestão para clínicas de fisioterapia: pacientes, agenda e atendimentos.</p><div class="tags"><span>Spring Boot 3</span><span>React 19</span><span>TypeScript</span><span>Tailwind</span></div></article>
-    <article class="card proj reveal" data-t="java web"><span class="cat">Web</span><h3>FaceGym</h3><p>Aplicação web para academias, com back-end em Java e front-end publicado.</p><div class="tags"><span>Java</span><span>Web</span></div></article>
-    <article class="card proj reveal" data-t="java"><span class="cat">Agendamento</span><h3>Agendador de Horários</h3><p>Sistema de agendamento para barbearias e salões de beleza.</p><div class="tags"><span>Java</span><span>Spring Boot</span></div></article>
-    <article class="card proj reveal" data-t="java ia"><span class="cat">IA preditiva</span><h3>Gestão de Piscinas com IA</h3><p>API de manutenção de piscinas com modelos preditivos de inteligência artificial.</p><div class="tags"><span>Java</span><span>IA preditiva</span></div></article>
-    <article class="card proj reveal" data-t="ia"><span class="cat">Microsserviço</span><h3>Motor de Recomendação</h3><p>Microsserviço de inteligência artificial para recomendações personalizadas.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>IA</span></div></article>
-    <article class="card proj reveal" data-t="java"><span class="cat">Gestão</span><h3>Sistema de Vendas</h3><p>Controle de vendas e estoque com baixa automática de produtos.</p><div class="tags"><span>Java</span></div></article>
+    <article class="card proj reveal" data-t="web"><span class="cat">Produto próprio</span><h3>Guilhermitico Tweaks</h3><dl class="psr"><div><dt>Problema</dt><dd>Windows lento e cheio de itens desnecessários, e ajustes manuais podem quebrar o sistema.</dd></div><div><dt>Solução</dt><dd>Otimizador com catálogo de ajustes por categoria, ponto de restauração automático antes de mexer em qualquer coisa e instalação de apps.</dd></div><div><dt>Resultado</dt><dd>Produto à venda, com licença e ativação online.</dd></div></dl><div class="tags"><span>C#</span><span>.NET 8</span><span>WPF</span><span>PowerShell</span></div></article>
+    <article class="card proj reveal" data-t="java"><span class="cat">Arquitetura</span><h3>E-commerce em Microsserviços</h3><dl class="psr"><div><dt>Problema</dt><dd>Em pedidos distribuídos, a falha de um serviço pode deixar os dados inconsistentes.</dd></div><div><dt>Solução</dt><dd>Orquestração Saga via Kafka, outbox transacional, idempotência e compensação automática de falhas.</dd></div><div><dt>Resultado</dt><dd>Os pedidos permanecem consistentes mesmo quando um serviço falha, sem intervenção manual.</dd></div></dl><div class="tags"><span>Java</span><span>Kafka</span><span>Microsserviços</span></div></article>
+    <article class="card proj reveal" data-t="java web"><span class="cat">SaaS</span><h3>PhysioManage</h3><dl class="psr"><div><dt>Problema</dt><dd>Clínicas pequenas precisam de gestão de pacientes e agenda sem sistemas caros ou complexos.</dd></div><div><dt>Solução</dt><dd>SaaS multi-tenant com pacientes, agenda e atendimentos, usando Spring Boot no back-end e React no front-end.</dd></div><div><dt>Resultado</dt><dd>Uma única plataforma atende várias clínicas, cada uma com os seus dados isolados.</dd></div></dl><div class="tags"><span>Spring Boot 3</span><span>React 19</span><span>TypeScript</span><span>Tailwind</span></div></article>
+  </div>
+  <h3 class="more reveal">Outros projetos</h3>
+  <div class="grid" id="projMore">
+    <article class="card proj reveal" data-t="java web"><span class="cat">Web</span><h3>FaceGym</h3><p>Aplicação web para academias, com back-end em Java e front-end publicado.</p></article>
+    <article class="card proj reveal" data-t="java"><span class="cat">Agendamento</span><h3>Agendador de Horários</h3><p>Agendamento para barbearias e salões, para o cliente marcar sem depender de mensagem.</p></article>
+    <article class="card proj reveal" data-t="java ia"><span class="cat">IA preditiva</span><h3>Gestão de Piscinas com IA</h3><p>API de manutenção de piscinas com modelos preditivos para antecipar problemas.</p></article>
+    <article class="card proj reveal" data-t="ia"><span class="cat">Microsserviço</span><h3>Motor de Recomendação</h3><p>Microsserviço em Python e FastAPI que gera recomendações personalizadas.</p></article>
+    <article class="card proj reveal" data-t="java"><span class="cat">Gestão</span><h3>Sistema de Vendas</h3><p>Controle de vendas e estoque com baixa automática de produtos.</p></article>
   </div>
 </div></section>
 
